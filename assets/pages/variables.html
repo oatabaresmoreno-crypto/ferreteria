@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+  <html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Variables CSS</title>
+    <style>
+
+      /* ── SISTEMA DE DISEÑO: todas las variables en un solo lugar ── */
+      :root {
+        /* Colores */
+        --color-primario:   #1a1a2e;
+        --color-secundario: #0f3460;
+        --color-acento:     #e94560;
+        --color-exito:      #2b9348;
+        --color-alerta:     #e07b39;
+        --color-texto:      #333333;
+        --color-texto-suave:#777777;
+        --color-fondo:      #f0f2f5;
+        --color-blanco:     #ffffff;
+
+        /* Tipografía */
+        --fuente-base:      Arial, sans-serif;
+        --fuente-titulo:    Georgia, serif;
+        --tamaño-sm:        13px;
+        --tamaño-base:      15px;
+        --tamaño-lg:        20px;
+        --tamaño-xl:        28px;
+
+        /* Espaciado */
+        --espacio-xs:  4px;
+        --espacio-sm:  8px;
+        --espacio-md:  16px;
+        --espacio-lg:  32px;
+        --espacio-xl:  64px;
+
+        /* Bordes y sombras */
+        --radio-sm:    4px;
+        --radio-md:    8px;
+        --radio-lg:    16px;
+        --radio-full:  9999px;
+        --sombra-sm:   0 1px 4px rgba(0,0,0,0.1);
+        --sombra-md:   0 4px 12px rgba(0,0,0,0.15);
+        --sombra-lg:   0 8px 24px rgba(0,0,0,0.2);
+
+        /* Transiciones */
+        --transicion:  all 0.3s ease;
+      }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+
+      body {
+        font-family: var(--fuente-base);
+        background-color: var(--color-fondo);
+        color: var(--color-texto);
+        padding: var(--espacio-lg);
+      }
+
+      h2 {
+        font-size: var(--tamaño-lg);
+        color: var(--color-primario);
+        margin-bottom: var(--espacio-sm);
+        border-left: 4px solid var(--color-acento);
+        padding-left: var(--espacio-sm);
+      }
+
+      p { color: var(--color-texto-suave); font-size: var(--tamaño-sm); margin-bottom: var(--espacio-md); }
+
+      .seccion { margin-bottom: var(--espacio-xl); }
+
+    .btn {
+    display: inline-block;
+    padding: var(--espacio-sm) var(--espacio-lg);
+    border: none;
+    border-radius: var(--radio-md);
+    font-size: var(--tamaño-base);
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transicion);
+    color: var(--color-blanco);
+    box-shadow: var(--sombra-sm);
+  }
+
+  .btn-primario  { background-color: var(--color-acento); }
+  .btn-secundario{ background-color: var(--color-secundario); }
+  .btn-exito     { background-color: var(--color-exito); }
+  .btn-alerta    { background-color: var(--color-alerta); }
+
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sombra-md);
+    opacity: 0.9;
+  }
+
+  .card {
+    background-color: var(--color-blanco);
+    border-radius: var(--radio-md);
+    box-shadow: var(--sombra-sm);
+    overflow: hidden;
+    max-width: 300px;
+    transition: var(--transicion);
+  }
+
+  .card:hover {
+    box-shadow: var(--sombra-lg);
+    transform: translateY(-4px);
+  }
+
+  .card-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    display: block;
+    background-color: var(--color-secundario);
+  }
+
+  .card-body {
+    padding: var(--espacio-md);
+  }
+
+  .card-badge {
+    display: inline-block;
+    background-color: var(--color-acento);
+    color: var(--color-blanco);
+    font-size: var(--tamaño-sm);
+    padding: var(--espacio-xs) var(--espacio-sm);
+    border-radius: var(--radio-full);
+    font-weight: bold;
+    margin-bottom: var(--espacio-sm);
+  }
+
+  .card-titulo {
+    font-size: var(--tamaño-lg);
+    color: var(--color-primario);
+    margin-bottom: var(--espacio-sm);
+  }
+
+  .card-texto {
+    font-size: var(--tamaño-base);
+    color: var(--color-texto-suave);
+    line-height: 1.6;
+    margin-bottom: var(--espacio-md);
+  }
+
+  .alert {
+    padding: var(--espacio-md);
+    border-radius: var(--radio-md);
+    border-left: 5px solid var(--alerta-color, #ccc);
+    background-color: color-mix(in srgb, var(--alerta-color, #ccc) 10%, white);
+    color: var(--color-texto);
+    margin-bottom: var(--espacio-sm);
+    font-size: var(--tamaño-base);
+  }
+
+  .alert-info    { --alerta-color: var(--color-secundario); }
+  .alert-exito   { --alerta-color: var(--color-exito); }
+  .alert-peligro { --alerta-color: var(--color-acento); }
+  .alert-alerta  { --alerta-color: var(--color-alerta); }
+
+  /* Tema claro (por defecto) */
+  :root {
+    --bg-pagina:   #f0f2f5;
+    --bg-tarjeta:  #ffffff;
+    --texto-main:  #333333;
+    --texto-suave: #777777;
+    --borde:       #dddddd;
+    --color-acento:#e94560;
+  }
+
+  
+
+  /* Tema oscuro — se activa con la clase .dark en el <body> */
+  .dark {
+    --bg-pagina:   #121212;
+    --bg-tarjeta:  #1e1e1e;
+    --texto-main:  #e0e0e0;
+    --texto-suave: #999999;
+    --borde:       #333333;
+    --color-acento:#ff6b6b;
+  }
+
+  body {
+    background-color: var(--bg-pagina);
+    color: var(--texto-main);
+    transition: background-color 0.4s, color 0.4s;
+    padding: 30px;
+  }
+
+  .panel-demo {
+    background-color: var(--bg-tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio-md, 8px);
+    padding: 24px;
+    max-width: 400px;
+  }
+
+  .panel-demo h3 { color: var(--texto-main); margin-bottom: 8px; }
+  .panel-demo p  { color: var(--texto-suave); font-size: 14px; }
+
+  .toggle-btn {
+    margin-bottom: 20px;
+    padding: 10px 24px;
+    background-color: var(--color-acento);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+  }
+
+  :root {
+    --base: 8px;   /* Unidad mínima del sistema de espaciado */
+  }
+
+  /* Todo el espaciado es múltiplo de --base */
+  .escala-espacio .xs  { padding: calc(var(--base) * 1); } /* 8px  */
+  .escala-espacio .sm  { padding: calc(var(--base) * 2); } /* 16px */
+  .escala-espacio .md  { padding: calc(var(--base) * 3); } /* 24px */
+  .escala-espacio .lg  { padding: calc(var(--base) * 4); } /* 32px */
+  .escala-espacio .xl  { padding: calc(var(--base) * 6); } /* 48px */
+
+  .escala-espacio div {
+    background-color: var(--color-secundario, #0f3460);
+    color: white;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: var(--radio-full, 9999px);
+    font-size: var(--tamaño-sm, 13px);
+    font-weight: bold;
+    background-color: var(--chip-bg, #e0e0e0);
+    color: var(--chip-texto, #333);
+    border: 2px solid var(--chip-borde, transparent);
+  }
+
+  /* Variantes — solo redefinen las variables del componente */
+  .chip-rojo    { --chip-bg: #fdecea; --chip-texto: #c0392b; --chip-borde: #c0392b; }
+  .chip-verde   { --chip-bg: #e8f5e9; --chip-texto: #2b9348; --chip-borde: #2b9348; }
+  .chip-azul    { --chip-bg: #e3f2fd; --chip-texto: #0f3460; --chip-borde: #0f3460; }
+  .chip-morado  { --chip-bg: #f3e5f5; --chip-texto: #533483; --chip-borde: #533483; }
+
+
+    </style>
+  </head>
+  <body>
+
+   <div class="seccion">
+    <h2>Ejemplo 1 — Botones</h2>
+    <p>Todos usan las mismas variables. Solo cambia la clase de color.</p>
+    <button class="btn btn-primario">Primario</button>
+    <button class="btn btn-secundario">Secundario</button>
+    <button class="btn btn-exito">Éxito</button>
+    <button class="btn btn-alerta">Alerta</button>
+  </div>
+
+  <div class="seccion">
+    <h2>Ejemplo 2 — Card con variables</h2>
+    <p>Toda la tarjeta usa el sistema de diseño definido en :root.</p>
+    <div class="card">
+      <img class="card-img" src="https://picsum.photos/seed/css/300/160" alt="Card">
+      <div class="card-body">
+        <span class="card-badge">Nuevo</span>
+        <h3 class="card-titulo">Título del producto</h3>
+        <p class="card-texto">Descripción breve del producto o servicio.</p>
+        <button class="btn btn-primario">Ver más</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <h2>Ejemplo 3 — Alerts</h2>
+    <p>La variable --alerta-color se redefine en cada variante.</p>
+    <div class="alert alert-info">    ℹ  Información: operación en proceso.</div>
+    <div class="alert alert-exito">   ✓  Éxito: los datos fueron guardados.</div>
+    <div class="alert alert-peligro"> ✗  Error: no se pudo completar la acción.</div>
+    <div class="alert alert-alerta">  ⚠  Advertencia: revisa los datos ingresados.</div>
+  </div>
+
+  <div class="seccion">
+    <h2>Ejemplo 4 — Dark Mode con variables</h2>
+    <p>Al hacer clic, se agrega la clase .dark al body y
+       las variables se redefinen automáticamente.</p>
+
+    <button class="toggle-btn" onclick="
+      document.body.classList.toggle('dark');
+      this.textContent = document.body.classList.contains('dark')
+        ? '☀ Modo claro' : '🌙 Modo oscuro';
+    ">🌙 Modo oscuro</button>
+
+    <div class="panel-demo">
+      <h3>Panel de ejemplo</h3>
+      <p>Este panel cambia de tema solo con variables CSS.
+         Los estilos del panel no se modificaron en absoluto.</p>
+    </div>
+  </div>
+
+  <div class="seccion">
+    <h2>Ejemplo 5 — Variables con calc()</h2>
+    <p>Todo el espaciado es múltiplo de --base: 8px.
+       Cambia --base a 12px y todo el sistema escala proporcional.</p>
+    <div class="escala-espacio">
+      <div class="xs">xs — padding: calc(8px × 1) = 8px</div>
+      <div class="sm">sm — padding: calc(8px × 2) = 16px</div>
+      <div class="md">md — padding: calc(8px × 3) = 24px</div>
+      <div class="lg">lg — padding: calc(8px × 4) = 32px</div>
+      <div class="xl">xl — padding: calc(8px × 6) = 48px</div>
+    </div>
+  </div>
+
+ <div class="seccion">
+    <h2>Ejemplo 6 — Variables por componente (chips)</h2>
+    <p>El .chip solo define la estructura. Cada variante
+       redefine sus propias variables de color localmente.</p>
+    <span class="chip chip-rojo">  ✗ Error</span>
+    <span class="chip chip-verde"> ✓ Activo</span>
+    <span class="chip chip-azul">  ℹ Info</span>
+    <span class="chip chip-morado">★ Premium</span>
+  </div>
+
+  
+  </body>
+  </html>
